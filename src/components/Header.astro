@@ -16,13 +16,19 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
 ---
 
-<header class="site-header">
+<header class="site-header" data-pagefind-ignore="all">
   <a class="site-header__home" href="/">
     <img class="site-header__logo" src="/images/logo-halftone.png" width="112" height="140" alt="" />
     <span class="site-header__name">Peyvand Sadeghian</span>
   </a>
 
-  <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <div class="site-header__tools">
+    <a class="site-header__search" href="/search/" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+      <span>Search</span>
+    </a>
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
 
   <nav id="site-nav" class="site-nav" aria-label="Main">
     <ul class="site-nav__list" role="list">
@@ -40,6 +46,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     </p>
   </nav>
 </header>
+
+{/* Search (9 Dec 2026). Pagefind builds the index from the finished pages at every build, so there
+    is nothing to maintain. The header link goes to /search/ without JavaScript; with it, the same
+    search opens in this panel over the page. */}
+<dialog class="search-panel" id="search-panel" aria-label="Search the site" data-pagefind-ignore="all">
+  <div class="search-panel__inner">
+    <div class="search-panel__top">
+      <h2 class="search-panel__title">Search</h2>
+      <button type="button" class="search-panel__close">Close</button>
+    </div>
+    <div id="search-panel-ui"></div>
+  </div>
+</dialog>
 
 <style>
   /* Without JavaScript: an ordinary Ink bar */
@@ -71,6 +90,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     white-space: nowrap;
   }
   .site-header__toggle { display: none; }
+  .site-header__tools { display: contents; }
+  .site-header__search {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    min-height: var(--tap); color: var(--paper); text-decoration: none;
+    font-family: var(--font-display); font-weight: 700;
+  }
   .site-nav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
   .site-nav__list li { max-width: none; }
   .site-nav__list a { display: inline-flex; flex-direction: column; min-height: var(--tap); justify-content: center; color: var(--paper); text-decoration: none; }
@@ -88,8 +113,44 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     flex-wrap: nowrap;
     pointer-events: none; /* only the two pieces take clicks */
   }
+  :global(html.js) .site-header__tools { display: flex; gap: var(--s-2); position: relative; z-index: 2; }
+  :global(html.js) .site-header__search {
+    pointer-events: auto;
+    justify-content: center;
+    min-height: 48px; min-width: 48px;
+    padding: 0 var(--s-3);
+    background: var(--paper); color: var(--ink);
+    border: 2px solid var(--ink);
+    font-weight: 800; font-size: 1.0625rem; letter-spacing: var(--track-h4);
+    transition: background-color var(--t-fast), color var(--t-fast);
+  }
+  :global(html.js) .site-header__search:hover { background: var(--ink); color: var(--paper); border-color: var(--paper); }
+  :global(html.js) .site-header__search:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }
+  @media (max-width: 599.98px) {
+    :global(html.js) .site-header__name { font-size: 0.875rem; padding-inline: var(--s-2) var(--s-1); }
+    :global(html.js) .site-header__toggle { min-width: 72px; padding: 0 var(--s-3); }
+    :global(html.js) .site-header { gap: var(--s-2); }
+  }
+  @media (max-width: 599.98px) { :global(html.js) .site-header__search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  :global(html.js.menu-open) .site-header__search { visibility: hidden; }
   :global(html.js) .site-header__home,
   :global(html.js) .site-header__toggle { pointer-events: auto; position: relative; z-index: 2; }
+
+  .search-panel {
+    width: 100%; max-width: none; height: 100%; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: var(--paper); color: var(--ink);
+  }
+  .search-panel::backdrop { background: var(--paper); }
+  .search-panel__inner { max-width: 820px; margin: 0 auto; padding: var(--s-6) var(--gutter) var(--s-16); }
+  .search-panel__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .search-panel__title { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1; }
+  .search-panel__close {
+    min-height: 48px; padding: 0 var(--s-4);
+    background: var(--saffron); color: var(--ink); border: 2px solid var(--ink);
+    font-family: var(--font-display); font-weight: 800; font-size: 1.0625rem; cursor: pointer;
+  }
+  .search-panel__close:hover { background: var(--ink); color: var(--saffron); }
   :global(html.js) .site-header__home {
     padding: 6px;
     border: 1px solid var(--paper);
@@ -237,5 +298,34 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     });
     // Coming back with the browser's Back button must not leave the menu open
     window.addEventListener("pageshow", () => setOpen(false));
+  }
+
+  // Search: the header link opens the panel; the search script loads the first time only.
+  const searchLink = document.querySelector<HTMLAnchorElement>(".site-header__search");
+  const panel = document.getElementById("search-panel") as HTMLDialogElement | null;
+  if (searchLink && panel && typeof panel.showModal === "function" && !location.pathname.startsWith("/search")) {
+    let loaded = false;
+    const focusInput = () => panel.querySelector<HTMLInputElement>("input")?.focus();
+    searchLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      panel.showModal();
+      if (loaded) return focusInput();
+      loaded = true;
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "/pagefind/pagefind-ui.css";
+      document.head.append(css);
+      const js = document.createElement("script");
+      js.src = "/pagefind/pagefind-ui.js";
+      js.onload = () => {
+        // @ts-ignore PagefindUI comes from the script above
+        new PagefindUI({ element: "#search-panel-ui", showSubResults: false, showImages: false, resetStyles: false, translations: { placeholder: "Search the work, credits and pages" } });
+        setTimeout(focusInput, 50);
+      };
+      js.onerror = () => { location.href = "/search/"; };
+      document.head.append(js);
+    });
+    panel.querySelector(".search-panel__close")?.addEventListener("click", () => panel.close());
+    panel.addEventListener("close", () => searchLink.focus());
   }
 </script>

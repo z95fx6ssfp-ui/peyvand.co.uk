@@ -1,0 +1,31 @@
+---
+// Search page (9 Dec 2026). The same search as the header panel, as a page of its own, so the
+// header link works without JavaScript getting in first and a search can be bookmarked.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Search · Peyvand Sadeghian" description="Search the work, credits and pages on peyvand.co.uk.">
+  <main id="main" data-pagefind-ignore="all">
+    <section class="section search-page" data-theme="light">
+      <div class="wrap">
+        <h1 class="display">Search</h1>
+        <div id="search-page-ui"></div>
+        <noscript><p>Search needs JavaScript. Everything on the site is also listed on the <a href="/work/">Work</a> page.</p></noscript>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (!window.PagefindUI) return;
+    new PagefindUI({ element: "#search-page-ui", showSubResults: false, showImages: false, resetStyles: false, autofocus: true, translations: { placeholder: "Search the work, credits and pages" } });
+  });
+</script>
+
+<style>
+  .search-page { padding-top: 140px; min-height: 80svh; }
+  .search-page .wrap { max-width: 820px; }
+</style>
