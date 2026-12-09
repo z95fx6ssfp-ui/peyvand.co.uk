@@ -30,13 +30,13 @@ const { title, description = "" } = Astro.props;
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-pagefind-ignore="all">Skip to content</a>
     <Header />
     <slot />
     <Footer />
     {/* The way into the thread map from every page (design.md section 5, "Threads button") */}
-    {Astro.url.pathname.replace(/\/$/, "") !== "/work/threads" && (
-    <a class="threads-button" href="/work/threads/">
+    {!["", "/work/threads"].includes(Astro.url.pathname.replace(/\/$/, "")) && (
+    <a class="threads-button" href="/work/threads/" data-pagefind-ignore="all">
       <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true" focusable="false">
         <path d="M3 21 C 9 3, 13 25, 15 13 S 22 5, 25 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         <circle cx="3" cy="21" r="2.6" fill="currentColor" /><circle cx="15" cy="13" r="2.6" fill="currentColor" /><circle cx="25" cy="9" r="2.6" fill="currentColor" />

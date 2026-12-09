@@ -1,114 +1,212 @@
 ---
-// Homepage (rebuilt 20 Nov 2026). The page is one thread: it starts under the opening line,
-// runs through the selected work, and ends at the way into everything else. Nobody is asked
-// who they are; the places on the site are named for what is in them.
-// Sections: opening line (saffron) · selected work along the thread (light) · where to see
-// me next (pomegranate) · the other places (dark) · worked with (quiet) · stay in touch (saffron).
+// Landing page (rebuilt 9 Dec 2026, Peyvand's brief: a landing page, not a long list; her tag
+// line; one moving element; clear directions to go in; search in the header).
+// One saffron screen: the tag line, then five directions. A live thread runs from the ring
+// under the tag line down through a ring beside each direction and trails off as a loose end.
+// It sways slowly, and pulls towards the direction you point at or tab to. With reduced
+// motion (system setting or the footer's button) it is drawn once and holds still.
+// Below: one strip for the next public date. Everything else lives behind the directions.
 // Copy marked PLACEHOLDER is to be replaced by Peyvand.
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import ThreadRun from "../components/ThreadRun.astro";
 
-const entries = (await getCollection("work")).sort((a, b) => b.data.year - a.data.year);
-const featured = entries.filter((e) => e.data.featured).slice(0, 6);
-const places = [
+const directions = [
+  { href: "/work/", label: "See the work", text: "Shows, installations, film and writing." },
+  { href: "/about#acting", label: "Screen and stage", text: "Reel, credits, headshots and agent." },
   { href: "/work-with-me", label: "Work with me", text: "Workshops, teaching, talks, facilitation and mentoring." },
   { href: "/nist", label: "Nist", text: "The company I produce projects through." },
-  { href: "/about", label: "About", text: "Bio, reel, headshots and agent." },
+  { href: "/work/threads/", label: "Follow the threads", text: "How the pieces connect." },
 ];
 ---
 
-<Base title="Peyvand Sadeghian" description="Performer, performance maker and writer. Stage, screen, installation, puppetry and film.">
+<Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Stage, screen, installation, puppetry and film.">
   <main id="main">
-    <section class="opening hero" data-theme="saffron">
-      <div class="wrap opening__inner">
-        <h1 class="display accent settle">Performer, performance maker and writer.</h1>
-        <p class="opening__lead">Stage, screen, installation, puppetry and film.</p>
-        <p class="opening__cue mono"><span class="ring" id="thread-start" aria-hidden="true"></span>Follow the thread</p>
+    <section class="landing hero" data-theme="saffron">
+      <div class="wrap landing__inner">
+        <h1 class="landing__line settle">
+          <span>Performer.</span>
+          <span>Performance Maker.</span>
+        </h1>
+
+        <nav class="directions" aria-label="Where to go">
+          <svg class="directions__thread" aria-hidden="true" focusable="false">
+            <path class="directions__path" fill="none" />
+          </svg>
+          <p class="directions__cue mono"><span class="ring ring--start" data-ring aria-hidden="true"></span>Pick a direction</p>
+          <ul class="directions__list" role="list">
+            {directions.map((d) => (
+              <li>
+                <a href={d.href}>
+                  <span class="ring" data-ring aria-hidden="true"></span>
+                  <span class="directions__label">{d.label}</span>
+                  <span class="directions__text">{d.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <span class="directions__end" data-ring-end aria-hidden="true"></span>
+        </nav>
       </div>
     </section>
 
-    {featured.length > 0 && (
-      <section data-theme="light" class="thread-section">
-        <div class="wrap">
-          <h2 class="sr-only">Selected work</h2>
-          <ThreadRun entries={featured} id="home" start="#thread-start" end="#thread-end" headingLevel="h3" />
-          <p class="thread-end">
-            <span class="ring" id="thread-end" aria-hidden="true"></span>
-            <a class="thread-end__link" href="/work/">All the work</a>
-            <a class="mono" href="/work/threads/">See how it connects</a>
-          </p>
-        </div>
-      </section>
-    )}
-
-    <section data-theme="pomegranate" class="section">
-      <div class="wrap">
-        <h2 class="slab-title">Where to see me next</h2>
-        <p class="lead">PLACEHOLDER: the next public date, venue and a booking link. When there is nothing booked: "Nothing announced yet. Join the list below to hear first."</p>
-      </div>
-    </section>
-
-    <section data-theme="dark" class="section">
-      <div class="wrap">
-        <h2 class="sr-only">Also here</h2>
-        <ul class="places" role="list">
-          {places.map((p) => (
-            <li>
-              <a href={p.href}>
-                <span class="places__label">{p.label}</span>
-                <span class="places__text">{p.text}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <section data-theme="quiet" class="section">
-      <div class="wrap">
-        <h2 class="slab-title">Worked with</h2>
-        <p class="mono">PLACEHOLDER: the companies, venues and broadcasters from the 30-logo wall as a text list (or logos with alt text), e.g. Barbican · HOME · Camden People's Theatre · Netflix · BBC.</p>
-      </div>
-    </section>
-
-    <section data-theme="saffron" class="section">
-      <div class="wrap">
-        <h2 class="slab-title">Stay in touch</h2>
-        <p class="lead">Performances, projects, the occasional postcard. No filler.</p>
-        <p class="mono">PLACEHOLDER: newsletter form once the provider is chosen. Until then: <a href="https://www.instagram.com/peyvandofpersia/">Instagram</a>.</p>
+    <section data-theme="pomegranate" class="next">
+      <div class="wrap next__inner">
+        <h2 class="next__title">Where to see me next</h2>
+        <p class="next__text">PLACEHOLDER: the next public date, venue and a booking link. When there is nothing booked: "Nothing announced yet."</p>
       </div>
     </section>
   </main>
 </Base>
 
 <style>
-  .opening { min-height: 78svh; display: flex; align-items: flex-end; padding: 132px 0 var(--s-8); }
-  @media (min-width: 900px) { .opening { min-height: 86svh; } }
-  .opening__inner { width: 100%; }
-  .opening .display { font-size: clamp(3rem, 9.5vw, 8.5rem); max-width: 12ch; margin-bottom: var(--s-6); }
-  .opening__lead { font-size: clamp(1.25rem, 2.4vw, 1.875rem); font-weight: 600; margin: 0 0 var(--s-12); max-width: none; }
-  .opening__cue { display: flex; align-items: center; gap: var(--s-3); margin: 0; font-weight: 700; color: var(--pomegranate); }
-  .ring { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3.5px solid var(--pomegranate); background: var(--pomegranate); }
-
-  .thread-section { padding: clamp(72px, 14vh, 168px) 0 var(--s-16); }
-  .thread-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin: clamp(72px, 14vh, 168px) 0 0; max-width: none; }
-  .thread-end__link {
-    font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-tight);
-    font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1; color: var(--ink);
-    text-decoration-thickness: 4px; text-underline-offset: 8px; text-decoration-color: var(--pomegranate);
+  .landing { min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 var(--s-12); }
+  .landing__inner { width: 100%; display: grid; gap: var(--s-12); }
+  .landing__line {
+    margin: 0;
+    font-size: clamp(2.75rem, min(11.5vw, 13vh), 8.5rem);
+    line-height: 0.92;
+    letter-spacing: var(--track-tight);
   }
-  .thread-end__link:hover, .thread-end__link:focus-visible { color: var(--pomegranate); text-decoration-thickness: 6px; }
+  .landing__line span { display: block; }
+  .landing__line span:last-child { color: var(--pomegranate); }
 
-  .slab-title { margin: 0 0 var(--s-4); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 0.95; }
-  .lead { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; }
+  .directions { position: relative; }
+  .directions__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .directions__path { stroke: var(--pomegranate); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .directions__cue { display: flex; align-items: center; gap: var(--s-4); margin: 0 0 var(--s-4); font-weight: 700; color: var(--pomegranate); max-width: none; }
 
-  .places { list-style: none; margin: 0; padding: 0; }
-  .places li { max-width: none; border-top: 1px solid rgba(241, 236, 226, 0.35); }
-  .places li:last-child { border-bottom: 1px solid rgba(241, 236, 226, 0.35); }
-  .places a { display: grid; gap: var(--s-1); padding: var(--s-4) 0; color: var(--paper); text-decoration: none; }
-  @media (min-width: 900px) { .places a { grid-template-columns: 3fr 2fr; align-items: baseline; gap: var(--s-8); } }
-  .places__label { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 0.95; letter-spacing: var(--track-tight); transition: color var(--t-fast); }
-  .places a:hover .places__label, .places a:focus-visible .places__label { color: var(--saffron); }
-  .places__text { font-size: var(--p); }
+  .ring {
+    position: relative; z-index: 1;
+    display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%;
+    border: 3.5px solid var(--pomegranate); background: var(--saffron);
+    transition: background-color var(--t-fast), transform var(--t-fast);
+  }
+  .ring--start { background: var(--pomegranate); }
+
+  .directions__list { list-style: none; margin: 0; padding: 0; }
+  .directions__list li { max-width: none; }
+  .directions__list a {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-3) 0;
+    min-height: var(--tap);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .directions__label {
+    font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-tight);
+    font-size: clamp(1.75rem, 6.5vw, 3.5rem); line-height: 1;
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: transparent;
+    transition: transform var(--t-drawer), text-decoration-color var(--t-fast);
+  }
+  .directions__text { grid-column: 2; font-size: var(--p-small); font-weight: 600; }
+  .directions__list a:hover .directions__label,
+  .directions__list a:focus-visible .directions__label { transform: translateX(10px); text-decoration-color: var(--pomegranate); }
+  .directions__list a:hover .ring,
+  .directions__list a:focus-visible .ring { background: var(--pomegranate); transform: scale(1.25); }
+  .directions__list a:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 2px; }
+  .directions__end { display: block; width: 20px; height: var(--s-8); }
+
+  @media (min-width: 900px) {
+    .landing { padding-top: 112px; }
+    .landing__inner { gap: var(--s-12); }
+    .landing__line { font-size: clamp(3.5rem, min(7.2vw, 13vh), 7rem); }
+    .landing__line span { white-space: nowrap; }
+    .directions__label { font-size: clamp(2rem, min(3.6vw, 6.2vh), 3.25rem); }
+    .directions__list a { grid-template-columns: 20px minmax(0, 5fr) minmax(0, 4fr); column-gap: var(--s-6); align-items: baseline; padding: var(--s-2) 0; }
+    .directions__list a .ring { align-self: center; }
+    .directions__text { grid-column: 3; font-size: var(--p); }
+  }
+
+  .next { padding: var(--s-8) 0; }
+  .next__inner { display: grid; gap: var(--s-2); }
+  .next__title { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1; }
+  .next__text { margin: 0; font-weight: 600; max-width: none; }
+  @media (min-width: 900px) { .next__inner { grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-8); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .directions__label, .ring { transition: none; }
+    .directions__list a:hover .directions__label, .directions__list a:focus-visible .directions__label { transform: none; }
+  }
 </style>
+
+<script>
+  // The live thread. Pinned at every ring, it sways between them; the stretch beside the
+  // direction being pointed at swings wider, as if tugged. No sound, nothing flashes.
+  const nav = document.querySelector<HTMLElement>(".directions");
+  const svg = nav?.querySelector<SVGSVGElement>(".directions__thread");
+  const path = nav?.querySelector<SVGPathElement>(".directions__path");
+  if (nav && svg && path) {
+    const root = document.documentElement;
+    const still = () => root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>(".directions__list a"));
+    let pts: { x: number; y: number }[] = [];
+    let pull: number[] = [];
+    let active = -1;
+
+    const measure = () => {
+      const box = nav.getBoundingClientRect();
+      const centre = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+      };
+      pts = Array.from(nav.querySelectorAll("[data-ring]")).map(centre);
+      const end = nav.querySelector("[data-ring-end]");
+      if (end) { const r = end.getBoundingClientRect(); pts.push({ x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }); }
+      if (pull.length !== pts.length) pull = pts.map(() => 0);
+    };
+
+    const draw = (t: number) => {
+      if (pts.length < 2) return;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const last = i === pts.length - 1;
+        // segment i ends at ring i; ring i belongs to link i-1
+        const want = active === i - 1 || active === i - 2 ? 1 : 0;
+        pull[i] += (want - pull[i]) * 0.08;
+        const amp = (last ? 16 : 9) + pull[i] * 20;
+        const sway = Math.sin(t / 1400 + i * 1.7) * amp * (i % 2 ? 1 : -1);
+        const h = b.y - a.y;
+        const endX = last ? b.x + 22 + Math.sin(t / 1100) * 8 : b.x;
+        d += ` C ${(a.x + sway).toFixed(1)} ${(a.y + h * 0.35).toFixed(1)}, ${(endX - sway).toFixed(1)} ${(a.y + h * 0.65).toFixed(1)}, ${endX.toFixed(1)} ${b.y.toFixed(1)}`;
+      }
+      path.setAttribute("d", d);
+    };
+
+    let raf = 0;
+    let visible = true;
+    const loop = (t: number) => {
+      draw(t);
+      raf = visible && !still() ? requestAnimationFrame(loop) : 0;
+    };
+    const start = () => {
+      measure();
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (still()) draw(0);
+      else raf = requestAnimationFrame(loop);
+    };
+
+    links.forEach((a, i) => {
+      const on = () => { active = i; };
+      const off = () => { if (active === i) active = -1; };
+      a.addEventListener("pointerenter", on);
+      a.addEventListener("pointerleave", off);
+      a.addEventListener("focus", on);
+      a.addEventListener("blur", off);
+    });
+
+    new ResizeObserver(start).observe(nav);
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf && !still()) raf = requestAnimationFrame(loop);
+    }).observe(nav);
+    // The footer's "Reduce motion" button and the system setting both stop it at once
+    new MutationObserver(start).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", start);
+    document.fonts?.ready.then(start);
+    start();
+  }
+</script>
