@@ -1,50 +1,36 @@
 ---
-// Landing page (rebuilt 9 Dec 2026, Peyvand's brief: a landing page, not a long list; her tag
-// line; one moving element; clear directions to go in; search in the header).
-// One saffron screen: the tag line, then five directions. A live thread runs from the ring
-// under the tag line down through a ring beside each direction and trails off as a loose end.
-// It sways slowly, and pulls towards the direction you point at or tab to. With reduced
-// motion (system setting or the footer's button) it is drawn once and holds still.
-// Below: one strip for the next public date. Everything else lives behind the directions.
-// Copy marked PLACEHOLDER is to be replaced by Peyvand.
+// Landing page (9 Dec 2026, second pass after Peyvand's notes the same day).
+// One saffron screen. Her animated halftone portrait is the landing image, printed onto the
+// saffron. The tag line is the navigation: "Performer." goes to the acting credits, reel and
+// agent; "Performance Maker." goes to the works. Under it, one line from her Instagram bio
+// ("Live/Recorded/Fragmented" was tried and removed at her request). No direction titles and no instruction line (she found them unnecessary); everything
+// else is in the Menu. With reduced motion (system setting or the footer's button) the
+// portrait is a still frame.
+// Below: one strip for the next public date. Copy marked PLACEHOLDER is to be replaced by Peyvand.
 import Base from "../layouts/Base.astro";
-
-const directions = [
-  { href: "/work/", label: "See the work", text: "Shows, installations, film and writing." },
-  { href: "/about#acting", label: "Screen and stage", text: "Reel, credits, headshots and agent." },
-  { href: "/work-with-me", label: "Work with me", text: "Workshops, teaching, talks, facilitation and mentoring." },
-  { href: "/nist", label: "Nist", text: "The company I produce projects through." },
-  { href: "/work/threads/", label: "Follow the threads", text: "How the pieces connect." },
-];
 ---
 
-<Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Stage, screen, installation, puppetry and film.">
+<Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Visceral work for curious minds.">
   <main id="main">
     <section class="landing hero" data-theme="saffron">
       <div class="wrap landing__inner">
-        <h1 class="landing__line settle">
-          <span>Performer.</span>
-          <span>Performance Maker.</span>
-        </h1>
-
-        <nav class="directions" aria-label="Where to go">
-          <svg class="directions__thread" aria-hidden="true" focusable="false">
-            <path class="directions__path" fill="none" />
-          </svg>
-          <p class="directions__cue mono"><span class="ring ring--start" data-ring aria-hidden="true"></span>Pick a direction</p>
-          <ul class="directions__list" role="list">
-            {directions.map((d) => (
-              <li>
-                <a href={d.href}>
-                  <span class="ring" data-ring aria-hidden="true"></span>
-                  <span class="directions__label">{d.label}</span>
-                  <span class="directions__text">{d.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span class="directions__end" data-ring-end aria-hidden="true"></span>
-        </nav>
+        <div class="landing__portrait">
+          <img
+            id="landing-portrait"
+            src="/images/logo-moshed-still.png"
+            data-moving="/images/logo-moshed.webp"
+            data-still="/images/logo-moshed-still.png"
+            width="512" height="640"
+            alt="Halftone portrait of Peyvand Sadeghian, black dots on yellow."
+          />
+        </div>
+        <div class="landing__words">
+          <h1 class="landing__line settle">
+            <a href="/about#acting">Performer.<span class="sr-only"> Acting credits, reel and agent</span></a>
+            <a href="/work/">Performance Maker.<span class="sr-only"> The works</span></a>
+          </h1>
+          <p class="landing__sub">Visceral work for curious minds</p>
+        </div>
       </div>
     </section>
 
@@ -58,65 +44,37 @@ const directions = [
 </Base>
 
 <style>
-  .landing { min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 var(--s-12); }
-  .landing__inner { width: 100%; display: grid; gap: var(--s-12); }
+  .landing { min-height: 100svh; display: flex; align-items: flex-end; padding: 96px 0 var(--s-12); }
+  .landing__inner { width: 100%; display: grid; gap: var(--s-6); }
+
+  /* The portrait is black on white; multiply prints the black dots straight onto the saffron */
+  .landing__portrait { width: min(78vw, 44svh); }
+  .landing__portrait img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+
   .landing__line {
-    margin: 0;
+    margin: 0 0 var(--s-4);
     font-size: clamp(2.75rem, min(11.5vw, 13vh), 8.5rem);
     line-height: 0.92;
     letter-spacing: var(--track-tight);
   }
-  .landing__line span { display: block; }
-  .landing__line span:last-child { color: var(--pomegranate); }
-
-  .directions { position: relative; }
-  .directions__thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .directions__path { stroke: var(--pomegranate); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-  .directions__cue { display: flex; align-items: center; gap: var(--s-4); margin: 0 0 var(--s-4); font-weight: 700; color: var(--pomegranate); max-width: none; }
-
-  .ring {
-    position: relative; z-index: 1;
-    display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%;
-    border: 3.5px solid var(--pomegranate); background: var(--saffron);
-    transition: background-color var(--t-fast), transform var(--t-fast);
-  }
-  .ring--start { background: var(--pomegranate); }
-
-  .directions__list { list-style: none; margin: 0; padding: 0; }
-  .directions__list li { max-width: none; }
-  .directions__list a {
-    display: grid;
-    grid-template-columns: 20px 1fr;
-    column-gap: var(--s-4);
-    align-items: center;
-    padding: var(--s-3) 0;
-    min-height: var(--tap);
+  .landing__line a {
+    display: block; width: fit-content;
     color: var(--ink);
-    text-decoration: none;
+    text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em;
+    text-decoration-color: currentColor;
+    transition: transform var(--t-drawer), color var(--t-fast);
   }
-  .directions__label {
-    font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-tight);
-    font-size: clamp(1.75rem, 6.5vw, 3.5rem); line-height: 1;
-    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: transparent;
-    transition: transform var(--t-drawer), text-decoration-color var(--t-fast);
-  }
-  .directions__text { grid-column: 2; font-size: var(--p-small); font-weight: 600; }
-  .directions__list a:hover .directions__label,
-  .directions__list a:focus-visible .directions__label { transform: translateX(10px); text-decoration-color: var(--pomegranate); }
-  .directions__list a:hover .ring,
-  .directions__list a:focus-visible .ring { background: var(--pomegranate); transform: scale(1.25); }
-  .directions__list a:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 2px; }
-  .directions__end { display: block; width: 20px; height: var(--s-8); }
+  .landing__line a:last-child { color: var(--pomegranate); }
+  .landing__line a:hover, .landing__line a:focus-visible { transform: translateX(0.12em); text-decoration-thickness: 0.1em; }
+  .landing__line a:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 4px; }
+
+  .landing__sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.2vw, 2.25rem); line-height: 1.1; letter-spacing: var(--track-h4); max-width: none; }
 
   @media (min-width: 900px) {
-    .landing { padding-top: 112px; }
-    .landing__inner { gap: var(--s-12); }
-    .landing__line { font-size: clamp(3.5rem, min(7.2vw, 13vh), 7rem); }
-    .landing__line span { white-space: nowrap; }
-    .directions__label { font-size: clamp(2rem, min(3.6vw, 6.2vh), 3.25rem); }
-    .directions__list a { grid-template-columns: 20px minmax(0, 5fr) minmax(0, 4fr); column-gap: var(--s-6); align-items: baseline; padding: var(--s-2) 0; }
-    .directions__list a .ring { align-self: center; }
-    .directions__text { grid-column: 3; font-size: var(--p); }
+    .landing { align-items: center; padding-top: 112px; }
+    .landing__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: var(--s-12); }
+    .landing__portrait { order: 2; width: 100%; max-width: min(100%, 56svh); justify-self: end; }
+    .landing__line { font-size: clamp(3.5rem, min(7vw, 13.5vh), 7.5rem); margin-bottom: var(--s-6); }
   }
 
   .next { padding: var(--s-8) 0; }
@@ -126,87 +84,23 @@ const directions = [
   @media (min-width: 900px) { .next__inner { grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-8); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .directions__label, .ring { transition: none; }
-    .directions__list a:hover .directions__label, .directions__list a:focus-visible .directions__label { transform: none; }
+    .landing__line a { transition: none; }
+    .landing__line a:hover, .landing__line a:focus-visible { transform: none; }
   }
 </style>
 
 <script>
-  // The live thread. Pinned at every ring, it sways between them; the stretch beside the
-  // direction being pointed at swings wider, as if tugged. No sound, nothing flashes.
-  const nav = document.querySelector<HTMLElement>(".directions");
-  const svg = nav?.querySelector<SVGSVGElement>(".directions__thread");
-  const path = nav?.querySelector<SVGPathElement>(".directions__path");
-  if (nav && svg && path) {
+  // The portrait moves only when motion is welcome; otherwise it is the still frame.
+  const img = document.getElementById("landing-portrait") as HTMLImageElement | null;
+  if (img) {
     const root = document.documentElement;
     const still = () => root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>(".directions__list a"));
-    let pts: { x: number; y: number }[] = [];
-    let pull: number[] = [];
-    let active = -1;
-
-    const measure = () => {
-      const box = nav.getBoundingClientRect();
-      const centre = (el: Element) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-      };
-      pts = Array.from(nav.querySelectorAll("[data-ring]")).map(centre);
-      const end = nav.querySelector("[data-ring-end]");
-      if (end) { const r = end.getBoundingClientRect(); pts.push({ x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }); }
-      if (pull.length !== pts.length) pull = pts.map(() => 0);
+    const set = () => {
+      const want = still() ? img.dataset.still! : img.dataset.moving!;
+      if (!img.src.endsWith(want)) img.src = want;
     };
-
-    const draw = (t: number) => {
-      if (pts.length < 2) return;
-      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i];
-        const last = i === pts.length - 1;
-        // segment i ends at ring i; ring i belongs to link i-1
-        const want = active === i - 1 || active === i - 2 ? 1 : 0;
-        pull[i] += (want - pull[i]) * 0.08;
-        const amp = (last ? 16 : 9) + pull[i] * 20;
-        const sway = Math.sin(t / 1400 + i * 1.7) * amp * (i % 2 ? 1 : -1);
-        const h = b.y - a.y;
-        const endX = last ? b.x + 22 + Math.sin(t / 1100) * 8 : b.x;
-        d += ` C ${(a.x + sway).toFixed(1)} ${(a.y + h * 0.35).toFixed(1)}, ${(endX - sway).toFixed(1)} ${(a.y + h * 0.65).toFixed(1)}, ${endX.toFixed(1)} ${b.y.toFixed(1)}`;
-      }
-      path.setAttribute("d", d);
-    };
-
-    let raf = 0;
-    let visible = true;
-    const loop = (t: number) => {
-      draw(t);
-      raf = visible && !still() ? requestAnimationFrame(loop) : 0;
-    };
-    const start = () => {
-      measure();
-      cancelAnimationFrame(raf);
-      raf = 0;
-      if (still()) draw(0);
-      else raf = requestAnimationFrame(loop);
-    };
-
-    links.forEach((a, i) => {
-      const on = () => { active = i; };
-      const off = () => { if (active === i) active = -1; };
-      a.addEventListener("pointerenter", on);
-      a.addEventListener("pointerleave", off);
-      a.addEventListener("focus", on);
-      a.addEventListener("blur", off);
-    });
-
-    new ResizeObserver(start).observe(nav);
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      if (visible && !raf && !still()) raf = requestAnimationFrame(loop);
-    }).observe(nav);
-    // The footer's "Reduce motion" button and the system setting both stop it at once
-    new MutationObserver(start).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
-    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", start);
-    document.fonts?.ready.then(start);
-    start();
+    new MutationObserver(set).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", set);
+    set();
   }
 </script>

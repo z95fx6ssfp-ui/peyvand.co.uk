@@ -2,14 +2,15 @@
 // Site header (rewritten 20 Nov 2026). Two floating pieces instead of a bar:
 // the halftone portrait with the name (links home) top left, and a "Menu" button top right.
 // Both stay put while the page moves under them. The name tucks away once the visitor has
-// scrolled, leaving the portrait. Menu opens a full-screen list of the five places on the
+// scrolled, leaving the portrait. On the landing page the portrait is the page's own image, so
+// the header shows the name only. Menu opens a full-screen list of the five places on the
 // site, each with one line saying what is there, so nobody has to say who they are.
 // Without JavaScript the header is an ordinary bar with the five links visible.
 const items = [
-  { href: "/work", label: "Work", text: "Everything made and performed, newest first." },
+  { href: "/about", label: "About", text: "Bio, reel, headshots and agent." },
+  { href: "/work", label: "Works", text: "Everything made and performed, newest first." },
   { href: "/work-with-me", label: "Work with me", text: "Workshops, teaching, talks, facilitation and mentoring." },
   { href: "/nist", label: "Nist", text: "The company I produce projects through." },
-  { href: "/about", label: "About", text: "Bio, reel, headshots and agent." },
   { href: "/contact", label: "Contact", text: "Acting enquiries go to my agent. Everything else comes to me." },
 ];
 const path = Astro.url.pathname;
@@ -17,7 +18,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
 ---
 
 <header class="site-header" data-pagefind-ignore="all">
-  <a class="site-header__home" href="/">
+  <a class={`site-header__home${path === "/" ? " site-header__home--name-only" : ""}`} href="/">
     <img class="site-header__logo" src="/images/logo-halftone.png" width="112" height="140" alt="" />
     <span class="site-header__name">Peyvand Sadeghian</span>
   </a>
@@ -89,6 +90,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     line-height: 1;
     white-space: nowrap;
   }
+  .site-header__home--name-only .site-header__logo { display: none; }
+  :global(html.js) .site-header__home--name-only { min-height: 48px; }
+  :global(html.js.is-scrolled) .site-header__home--name-only:not(:hover):not(:focus-visible) .site-header__name { max-width: 14em; padding-inline: var(--s-3) var(--s-2); opacity: 1; }
   .site-header__toggle { display: none; }
   .site-header__tools { display: contents; }
   .site-header__search {
