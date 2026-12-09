@@ -1,60 +1,112 @@
 ---
-// Landing page (9 Dec 2026, second pass after Peyvand's notes the same day).
-// One saffron screen. Her animated halftone portrait is the landing image, printed onto the
-// saffron. The tag line is the navigation: "Performer." goes to the acting credits, reel and
-// agent; "Performance Maker." goes to the works. Under it, one line from her Instagram bio
-// ("Live/Recorded/Fragmented" was tried and removed at her request). No direction titles and no instruction line (she found them unnecessary); everything
-// else is in the Menu. With reduced motion (system setting or the footer's button) the
-// portrait is a still frame.
-// Below: one strip for the next public date. Copy marked PLACEHOLDER is to be replaced by Peyvand.
+// Landing page (9 Dec 2026, fourth pass: the six improvements Peyvand approved the same day).
+// One saffron screen. Her halftone portrait is the landing image, printed onto the saffron and
+// run off the edge of the screen like a poster. Every few seconds bands of the face slip
+// sideways and settle. Her name sits in the typewriter face above the tag line, and the tag
+// line is the navigation: "Performer." goes to the Credits page, "Performance Maker." to the
+// works. A small arrow after each full stop shows they are links; there is no instruction text.
+// With reduced motion (system setting or the footer's button) the portrait is a still frame.
+//
+// "Where to see me next" only appears when `next` below is filled in. To show it, replace
+// `null` with e.g. { date: "14 March 2027", title: "DUAL", venue: "Venue, City", href: "https://..." }.
 import Base from "../layouts/Base.astro";
+
+interface NextDate { date: string; title: string; venue: string; href?: string }
+const next = null as NextDate | null;
+
+const instagram = "https://www.instagram.com/peyvandofpersia/";
 ---
 
 <Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Visceral work for curious minds.">
   <main id="main">
     <section class="landing hero" data-theme="saffron">
+      <div class="landing__portrait">
+        <img
+          id="landing-portrait"
+          src="/images/logo-moshed-still.png"
+          data-moving="/images/logo-moshed.webp"
+          data-still="/images/logo-moshed-still.png"
+          width="512" height="640"
+          alt="Halftone portrait of Peyvand Sadeghian, black dots on yellow."
+        />
+        <span class="landing__band landing__band--1" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
+        <span class="landing__band landing__band--2" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
+        <span class="landing__band landing__band--3" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
+      </div>
       <div class="wrap landing__inner">
-        <div class="landing__portrait">
-          <img
-            id="landing-portrait"
-            src="/images/logo-moshed-still.png"
-            data-moving="/images/logo-moshed.webp"
-            data-still="/images/logo-moshed-still.png"
-            width="512" height="640"
-            alt="Halftone portrait of Peyvand Sadeghian, black dots on yellow."
-          />
-        </div>
         <div class="landing__words">
+          <p class="landing__name mono">Peyvand Sadeghian</p>
           <h1 class="landing__line settle">
-            <a href="/about#acting">Performer.<span class="sr-only"> Acting credits, reel and agent</span></a>
-            <a href="/work/">Performance Maker.<span class="sr-only"> The works</span></a>
+            <a href="/credits/"><span class="landing__nw">Performer.<svg class="landing__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 5l7 7-7 7" /></svg></span><span class="sr-only"> Acting credits</span></a>
+            <a href="/work/">Performance <span class="landing__nw">Maker.<svg class="landing__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h16M12 5l7 7-7 7" /></svg></span><span class="sr-only"> The works</span></a>
           </h1>
           <p class="landing__sub">Visceral work for curious minds</p>
         </div>
       </div>
     </section>
 
-    <section data-theme="pomegranate" class="next">
-      <div class="wrap next__inner">
-        <h2 class="next__title">Where to see me next</h2>
-        <p class="next__text">PLACEHOLDER: the next public date, venue and a booking link. When there is nothing booked: "Nothing announced yet."</p>
+    {next && (
+      <section data-theme="pomegranate" class="next">
+        <div class="wrap next__inner">
+          <h2 class="next__title">Where to see me next</h2>
+          <p class="next__text">
+            {next.date}: {next.href ? <a href={next.href}>{next.title}</a> : next.title}, {next.venue}
+          </p>
+        </div>
+      </section>
+    )}
+
+    <section data-theme="pomegranate" class="touch">
+      <div class="wrap">
+        <p class="touch__text mono">Instagram: <a href={instagram} rel="me noopener">@peyvandofpersia</a></p>
       </div>
     </section>
   </main>
 </Base>
 
 <style>
-  .landing { min-height: 100svh; display: flex; align-items: flex-end; padding: 96px 0 var(--s-12); }
-  .landing__inner { width: 100%; display: grid; gap: var(--s-6); }
+  .landing { position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; padding: 0 0 var(--s-8); }
+  .landing__inner { position: relative; width: 100%; }
 
-  /* The portrait is black on white; multiply prints the black dots straight onto the saffron */
-  .landing__portrait { width: min(78vw, 44svh); }
-  .landing__portrait img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  /* Phone: the portrait fills the width at the top, cropped at the bottom so the words stay on the first screen.
+     The portrait is black on white; multiply prints the black dots straight onto the saffron. */
+  .landing__portrait { position: relative; width: 100%; height: min(125vw, 58svh); overflow: hidden; margin-bottom: var(--s-4); }
+  .landing__portrait > img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+
+  /* The break-up: three bands of the face, each a copy of the still frame on its own patch of saffron.
+     They are invisible until their turn, then the copy inside slips sideways and settles. */
+  .landing__band { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; }
+  .landing__band img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .landing__band--1 { clip-path: inset(17% 0 71% 0); }
+  .landing__band--2 { clip-path: inset(36% 0 46% 0); }
+  .landing__band--3 { clip-path: inset(58% 0 33% 0); }
+  .landing__band { animation: band-show 7s steps(1, end) infinite; }
+  .landing__band img { animation: band-slip-a 7s steps(1, end) infinite; }
+  .landing__band--2 img { animation-name: band-slip-b; }
+  .landing__band--3 img { animation-name: band-slip-c; }
+  @keyframes band-show { 0%, 70% { opacity: 0; } 71%, 80% { opacity: 1; } 81%, 100% { opacity: 0; } }
+  @keyframes band-slip-a {
+    0%, 70% { transform: none; }
+    71% { transform: translateX(7%); } 73% { transform: translateX(-4%); } 75% { transform: translateX(11%); }
+    77% { transform: translateX(3%); } 79% { transform: translateX(-1.5%); } 81%, 100% { transform: none; }
+  }
+  @keyframes band-slip-b {
+    0%, 70% { transform: none; }
+    71% { transform: translateX(-9%); } 73% { transform: translateX(5%); } 75% { transform: translateX(-13%); }
+    77% { transform: translateX(-4%); } 79% { transform: translateX(2%); } 81%, 100% { transform: none; }
+  }
+  @keyframes band-slip-c {
+    0%, 70% { transform: none; }
+    72% { transform: translateX(5%); } 74% { transform: translateX(-8%); } 76% { transform: translateX(6%); }
+    78% { transform: translateX(-2%); } 80% { transform: translateX(1%); } 81%, 100% { transform: none; }
+  }
+
+  .landing__name { margin: 0 0 var(--s-3); font-size: clamp(0.9375rem, 2.6vw, 1.125rem); letter-spacing: 0.04em; max-width: none; }
 
   .landing__line {
     margin: 0 0 var(--s-4);
-    font-size: clamp(2.75rem, min(11.5vw, 13vh), 8.5rem);
-    line-height: 0.92;
+    font-size: clamp(2.5rem, min(12.5vw, 7.6svh), 8.5rem);
+    line-height: 0.95;
     letter-spacing: var(--track-tight);
   }
   .landing__line a {
@@ -65,16 +117,31 @@ import Base from "../layouts/Base.astro";
     transition: transform var(--t-drawer), color var(--t-fast);
   }
   .landing__line a:last-child { color: var(--pomegranate); }
-  .landing__line a:hover, .landing__line a:focus-visible { transform: translateX(0.12em); text-decoration-thickness: 0.1em; }
+  .landing__nw { white-space: nowrap; }
+  .landing__arrow {
+    display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.14em; vertical-align: 0.08em;
+    fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: square;
+    transition: transform var(--t-drawer);
+  }
+  .landing__line a:hover .landing__arrow, .landing__line a:focus-visible .landing__arrow { transform: translateX(0.18em); }
+  .landing__line a:hover, .landing__line a:focus-visible { text-decoration-thickness: 0.1em; }
   .landing__line a:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 4px; }
 
-  .landing__sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.2vw, 2.25rem); line-height: 1.1; letter-spacing: var(--track-h4); max-width: none; }
+  .landing__sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.125rem, 3.2vw, 2.25rem); line-height: 1.1; letter-spacing: var(--track-h4); max-width: none; }
 
+  /* Desktop: the words sit bottom left; the portrait is a poster that runs off the right and bottom edges. */
   @media (min-width: 900px) {
-    .landing { align-items: center; padding-top: 112px; }
-    .landing__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: var(--s-12); }
-    .landing__portrait { order: 2; width: 100%; max-width: min(100%, 56svh); justify-self: end; }
-    .landing__line { font-size: clamp(3.5rem, min(7vw, 13.5vh), 7.5rem); margin-bottom: var(--s-6); }
+    .landing { justify-content: flex-end; padding: 112px 0 var(--s-16); }
+    .landing__portrait {
+      position: absolute; right: -4vw; bottom: -14svh; margin: 0;
+      height: 108svh; width: auto; aspect-ratio: 4 / 5; max-width: 62vw; overflow: visible;
+    }
+    .landing__portrait > img, .landing__band img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+    /* The words take the space left of the portrait, and the tag line is sized from that space so it never runs into the face. */
+    .landing__inner { max-width: none; padding-left: clamp(32px, 5vw, 96px); }
+    .landing__words { container-type: inline-size; width: calc(104vw - min(86.4svh, 62vw) - clamp(32px, 5vw, 96px) - 40px); }
+    .landing__line { font-size: clamp(2.25rem, min(15.4cqw, 12.5vh), 7.5rem); margin-bottom: var(--s-6); }
+    .landing__sub { font-size: clamp(1.0625rem, 6.1cqw, 2.25rem); }
   }
 
   .next { padding: var(--s-8) 0; }
@@ -83,10 +150,17 @@ import Base from "../layouts/Base.astro";
   .next__text { margin: 0; font-weight: 600; max-width: none; }
   @media (min-width: 900px) { .next__inner { grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-8); } }
 
+  .touch { padding: var(--s-6) 0; }
+  .touch__text { margin: 0; max-width: none; }
+
   @media (prefers-reduced-motion: reduce) {
-    .landing__line a { transition: none; }
-    .landing__line a:hover, .landing__line a:focus-visible { transform: none; }
+    .landing__line a, .landing__arrow { transition: none; }
+    .landing__line a:hover .landing__arrow, .landing__line a:focus-visible .landing__arrow { transform: none; }
+    .landing__band, .landing__band img { animation: none; }
   }
+  :global(html[data-motion="reduce"]) .landing__band,
+  :global(html[data-motion="reduce"]) .landing__band img { animation: none; }
+  :global(html[data-motion="reduce"]) .landing__arrow { transition: none; }
 </style>
 
 <script>
