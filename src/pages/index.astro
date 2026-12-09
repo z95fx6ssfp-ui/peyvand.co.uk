@@ -2,15 +2,15 @@
 // Landing page (9 Dec 2026, second pass after Peyvand's notes the same day).
 // One saffron screen. Her animated halftone portrait is the landing image, printed onto the
 // saffron. The tag line is the navigation: "Performer." goes to the acting credits, reel and
-// agent; "Performance Maker." goes to the works. Under it, the two lines from her Instagram
-// bio. No direction titles and no instruction line (she found them unnecessary); everything
+// agent; "Performance Maker." goes to the works. Under it, one line from her Instagram bio
+// ("Live/Recorded/Fragmented" was tried and removed at her request). No direction titles and no instruction line (she found them unnecessary); everything
 // else is in the Menu. With reduced motion (system setting or the footer's button) the
 // portrait is a still frame.
 // Below: one strip for the next public date. Copy marked PLACEHOLDER is to be replaced by Peyvand.
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Visceral work for curious minds. Live, recorded, fragmented.">
+<Base title="Peyvand Sadeghian" description="Performer. Performance Maker. Visceral work for curious minds.">
   <main id="main">
     <section class="landing hero" data-theme="saffron">
       <div class="wrap landing__inner">
@@ -30,7 +30,6 @@ import Base from "../layouts/Base.astro";
             <a href="/work/">Performance Maker.<span class="sr-only"> The works</span></a>
           </h1>
           <p class="landing__sub">Visceral work for curious minds</p>
-          <p class="landing__modes mono">Live / Recorded / Fragmented</p>
         </div>
       </div>
     </section>
@@ -69,8 +68,7 @@ import Base from "../layouts/Base.astro";
   .landing__line a:hover, .landing__line a:focus-visible { transform: translateX(0.12em); text-decoration-thickness: 0.1em; }
   .landing__line a:focus-visible { outline: 3px solid var(--firoozeh); outline-offset: 4px; }
 
-  .landing__sub { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.2vw, 2.25rem); line-height: 1.1; letter-spacing: var(--track-h4); max-width: none; }
-  .landing__modes { margin: 0; font-weight: 700; font-size: clamp(0.95rem, 1.6vw, 1.25rem); max-width: none; }
+  .landing__sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.2vw, 2.25rem); line-height: 1.1; letter-spacing: var(--track-h4); max-width: none; }
 
   @media (min-width: 900px) {
     .landing { align-items: center; padding-top: 112px; }
