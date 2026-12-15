@@ -1,0 +1,84 @@
+---
+// Credits (9 Dec 2026): every acting, puppetry and screen credit as one scannable list, so
+// the catalogue of works is not diluted and casting has a complete record. "Performer." on
+// the landing page lands here. Data: src/data/credits.ts (from the Performance CV) until
+// credits live in Notion. No table: each credit is a stacked block, so it reads on a phone.
+import Base from "../layouts/Base.astro";
+import { sections } from "../data/credits";
+---
+
+<Base title="Credits · Peyvand Sadeghian" description="Screen, stage and puppetry credits for Peyvand Sadeghian, with reel, headshots and agent details.">
+  <main id="main">
+    <section class="hero credits-hero" data-theme="saffron">
+      <div class="wrap">
+        <h1 class="display accent settle">Credits</h1>
+        <p class="credits-hero__lead">Screen, stage and puppetry. <a href="/about#acting">Reel, headshots and agent</a>. Full list on <a href="https://app.spotlight.com/3874-6753-2954">Spotlight</a>.</p>
+        <nav aria-label="Sections of this page">
+          <ul class="credits-jump mono" role="list">
+            {sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    {sections.map((s) => (
+      <section class="section credits-section" data-theme="light" id={s.id}>
+        <div class="wrap">
+          <h2 class="credits-title">{s.label}</h2>
+          {s.groups.map((g) => (
+            <>
+              {g.label && <h3 class="credits-group mono mono-caps">{g.label}</h3>}
+              <ul class="credits" role="list">
+                {g.credits.map((c) => (
+                  <li class="credit">
+                    <p class="credit__title">{c.page ? <a href={c.page}>{c.title}</a> : c.title}</p>
+                    <p class="credit__role">{c.role} · {c.company}</p>
+                    <p class="credit__facts mono">{c.director && <>dir. {c.director} · </>}{c.year}{c.note && <> · {c.note}</>}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" data-theme="dark">
+      <div class="wrap">
+        <h2 class="credits-title">Acting enquiries</h2>
+        <p>
+          Lucy Middleweek<br />
+          Middleweek Newton Talent Management<br />
+          Holy Cross Church Crypt, Cromer Street, London WC1H 8JU<br />
+          <a href="tel:+442033940079">020 3394 0079</a><br />
+          <a href="mailto:agents@mntalent.co.uk">agents@mntalent.co.uk</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .credits-hero { padding: 140px 0 var(--s-8); }
+  .credits-hero__lead { font-size: var(--p-large); font-weight: 600; max-width: none; }
+  .credits-hero a { color: var(--ink); }
+  .credits-jump { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+  .credits-jump li { max-width: none; }
+  .credits-jump a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+
+  .credits-section { scroll-margin-top: 88px; }
+  .credits-section + .credits-section { border-top: 1px solid var(--rule); }
+  .credits-title { margin: 0 0 var(--s-6); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 0.95; }
+  .credits-group { margin: var(--s-8) 0 var(--s-2); font-weight: 700; color: var(--pomegranate); }
+  .credits-title + .credits-group { margin-top: 0; }
+
+  .credits { list-style: none; margin: 0; padding: 0; }
+  .credit { max-width: none; padding: var(--s-4) 0; border-top: 1px solid rgba(26, 26, 26, 0.25); }
+  .credit p { margin: 0; max-width: none; }
+  .credit__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 1.75rem); line-height: 1.1; letter-spacing: var(--track-h4); }
+  .credit__title a { color: var(--ink); }
+  .credit__role { font-weight: 600; }
+  @media (min-width: 900px) {
+    .credit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--s-6); align-items: baseline; }
+  }
+</style>
