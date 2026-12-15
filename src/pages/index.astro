@@ -1,8 +1,8 @@
 ---
 // Landing page (9 Dec 2026, fourth pass: the six improvements Peyvand approved the same day).
 // One saffron screen. Her halftone portrait is the landing image, printed onto the saffron and
-// run off the edge of the screen like a poster. Every few seconds bands of the face slip
-// sideways and settle. Her name sits in the typewriter face above the tag line, and the tag
+// run off the edge of the screen like a poster. Bands of the face keep slipping
+// sideways and settling, each on its own clock, starting as the page opens. Her name sits in the typewriter face above the tag line, and the tag
 // line is the navigation: "Performer." goes to the Credits page, "Performance Maker." to the
 // works. A small arrow after each full stop shows they are links; there is no instruction text.
 // With reduced motion (system setting or the footer's button) the portrait is a still frame.
@@ -32,6 +32,8 @@ const instagram = "https://www.instagram.com/peyvandofpersia/";
         <span class="landing__band landing__band--1" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
         <span class="landing__band landing__band--2" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
         <span class="landing__band landing__band--3" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
+        <span class="landing__band landing__band--4" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
+        <span class="landing__band landing__band--5" aria-hidden="true"><img src="/images/logo-moshed-still.png" alt="" width="512" height="640" /></span>
       </div>
       <div class="wrap landing__inner">
         <div class="landing__words">
@@ -77,28 +79,32 @@ const instagram = "https://www.instagram.com/peyvandofpersia/";
      They are invisible until their turn, then the copy inside slips sideways and settles. */
   .landing__band { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; }
   .landing__band img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-  .landing__band--1 { clip-path: inset(17% 0 71% 0); }
-  .landing__band--2 { clip-path: inset(36% 0 46% 0); }
-  .landing__band--3 { clip-path: inset(58% 0 33% 0); }
-  .landing__band { animation: band-show 7s steps(1, end) infinite; }
-  .landing__band img { animation: band-slip-a 7s steps(1, end) infinite; }
-  .landing__band--2 img { animation-name: band-slip-b; }
+  /* Five bands, each on its own clock, so the face keeps slipping at uneven moments and the first slip
+     comes straight after the page opens. --d is the band's cycle, --w its wait before the first slip. */
+  .landing__band--1 { clip-path: inset(6% 0 82% 0); --d: 6.7s; --w: 1.5s; }
+  .landing__band--2 { clip-path: inset(20% 0 66% 0); --d: 4.1s; --w: 0.5s; }
+  .landing__band--3 { clip-path: inset(36% 0 44% 0); --d: 5.3s; --w: 0.7s; }
+  .landing__band--4 { clip-path: inset(57% 0 31% 0); --d: 4.9s; --w: 0.9s; }
+  .landing__band--5 { clip-path: inset(71% 0 12% 0); --d: 7.3s; --w: 2.6s; }
+  .landing__band { animation: band-show var(--d) steps(1, end) var(--w) infinite; }
+  .landing__band img { animation: band-slip-a var(--d) steps(1, end) var(--w) infinite; }
+  .landing__band--2 img, .landing__band--4 img { animation-name: band-slip-b; }
   .landing__band--3 img { animation-name: band-slip-c; }
-  @keyframes band-show { 0%, 70% { opacity: 0; } 71%, 80% { opacity: 1; } 81%, 100% { opacity: 0; } }
+  @keyframes band-show { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
   @keyframes band-slip-a {
-    0%, 70% { transform: none; }
-    71% { transform: translateX(7%); } 73% { transform: translateX(-4%); } 75% { transform: translateX(11%); }
-    77% { transform: translateX(3%); } 79% { transform: translateX(-1.5%); } 81%, 100% { transform: none; }
+    0% { transform: translateX(9%); } 4% { transform: translateX(-6%); } 8% { transform: translateX(16%); }
+    12% { transform: translateX(11%); } 16% { transform: translateX(-4%); } 20% { transform: translateX(2%); }
+    24%, 100% { transform: none; }
   }
   @keyframes band-slip-b {
-    0%, 70% { transform: none; }
-    71% { transform: translateX(-9%); } 73% { transform: translateX(5%); } 75% { transform: translateX(-13%); }
-    77% { transform: translateX(-4%); } 79% { transform: translateX(2%); } 81%, 100% { transform: none; }
+    0% { transform: translateX(-12%); } 4% { transform: translateX(7%); } 8% { transform: translateX(-18%); }
+    12% { transform: translateX(-9%); } 16% { transform: translateX(5%); } 20% { transform: translateX(-2%); }
+    24%, 100% { transform: none; }
   }
   @keyframes band-slip-c {
-    0%, 70% { transform: none; }
-    72% { transform: translateX(5%); } 74% { transform: translateX(-8%); } 76% { transform: translateX(6%); }
-    78% { transform: translateX(-2%); } 80% { transform: translateX(1%); } 81%, 100% { transform: none; }
+    0% { transform: translateX(6%); } 4% { transform: translateX(-14%); } 8% { transform: translateX(10%); }
+    12% { transform: translateX(-7%); } 16% { transform: translateX(3%); } 20% { transform: translateX(-1%); }
+    24%, 100% { transform: none; }
   }
 
   .landing__name { margin: 0 0 var(--s-3); font-size: clamp(0.9375rem, 2.6vw, 1.125rem); letter-spacing: 0.04em; max-width: none; }
